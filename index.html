@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>Калькулятор $ → ₽</title>
+  <style>
+    body { background:#17212b; color:#fff; font-family:sans-serif; padding:24px 16px; text-align:center; }
+    h1 { font-size:22px; }
+    .card { background:#232e3c; border-radius:16px; padding:18px; margin-bottom:16px; text-align:left; }
+    label { font-size:14px; color:#8a9aa8; }
+    input { width:100%; background:#17212b; border:1px solid #3a4a5a; border-radius:12px; color:#fff; font-size:26px; padding:12px; text-align:center; margin-top:6px; }
+    .res { font-size:34px; font-weight:bold; color:#ffcc00; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <h1>💵 Калькулятор $ → ₽</h1>
+  <div class="card">
+    <label>Сумма в долларах:</label>
+    <input type="number" id="usd" placeholder="100" oninput="calc()">
+  </div>
+  <div class="card">
+    <label>В рублях:</label>
+    <div class="res" id="rub">0 ₽</div>
+  </div>
+  <div class="card">
+    <label>Курс за 1$:</label>
+    <input type="number" id="rate" value="92" oninput="calc()">
+  </div>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    function calc() {
+      let u = parseFloat(document.getElementById('usd').value) || 0;
+      let r = parseFloat(document.getElementById('rate').value) || 0;
+      document.getElementById('rub').innerText = (u * r).toLocaleString('ru-RU') + ' ₽';
+    }
+  </script>
+</body>
+</html>
